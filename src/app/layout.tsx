@@ -47,10 +47,30 @@ export const metadata: Metadata = {
     description:
       "Gateway to Insight. Generating quality data and evaluation systems that strengthen programs and inform sustainable decisions across Africa.",
     siteName: "Aairi Metrics Consulting Limited",
+    images: [
+      {
+        url: "/about-company.png",
+        width: 1200,
+        height: 630,
+        alt: "Aairi Metrics Consulting Limited",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aairi Metrics Consulting Limited | MERL Services in Africa",
+    description:
+      "Professional Monitoring, Evaluation, Research, and Learning (MERL) services that help organizations generate credible evidence.",
+    images: ["/about-company.png"],
   },
   robots: {
     index: true,
     follow: true,
+  },
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 
@@ -66,11 +86,41 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Aairi Metrics Consulting Limited",
+    "url": "https://aairimetrics.com",
+    "logo": "https://aairimetrics.com/icon.svg",
+    "image": "https://aairimetrics.com/about-company.png",
+    "description":
+      "Aairi-Metrics Consulting delivers professional Monitoring, Evaluation, Research, and Learning (MERL) services that help organizations generate credible evidence, strengthen accountability, and improve program outcomes across Africa.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Abuja",
+      "addressRegion": "FCT",
+      "addressCountry": "NG"
+    },
+    "knowsAbout": [
+      "MEL System Design",
+      "Field Data Collection",
+      "Third-Party Monitoring",
+      "Research & Evaluations",
+      "Capacity Building"
+    ]
+  };
+
   return (
     <html
       lang="en"
       className={`${inter.variable} ${outfit.variable} h-full scroll-smooth antialiased`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans bg-brand-gray text-slate-900">
         <Navbar />
         <main className="flex-grow pt-16 md:pt-20">{children}</main>
